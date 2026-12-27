@@ -29,11 +29,7 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
     <header className="site-header">
       <div className="site-header__inner">
         <button className="site-logo" onClick={() => navigate('/')}>
-          <span
-            className="site-logo__icon"
-            aria-hidden="true"
-            style={{ WebkitMaskImage: `url("${logoIconPath}")`, maskImage: `url("${logoIconPath}")` }}
-          />
+          <img className="site-logo__icon" src={logoIconPath} alt="" width={32} height={32} />
           Mark Damics
         </button>
         <nav className="site-nav">

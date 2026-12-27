@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="l" gradientUnits="userSpaceOnUse" x1="0" y1="234" x2="0" y2="690">
+      <stop offset="0" stop-color="#92d6fa"/><stop offset=".25" stop-color="#83cbf6"/><stop offset=".47" stop-color="#6bb8e9"/><stop offset=".69" stop-color="#519bd5"/><stop offset=".87" stop-color="#3d83c1"/><stop offset="1" stop-color="#3678b6"/>
+    </linearGradient>
+    <linearGradient id="r" gradientUnits="userSpaceOnUse" x1="0" y1="234" x2="0" y2="790">
+      <stop offset="0" stop-color="#98d9fb"/><stop offset=".15" stop-color="#8cd1f8"/><stop offset=".39" stop-color="#70beee"/><stop offset=".57" stop-color="#5da9e1"/><stop offset=".75" stop-color="#4e98d4"/><stop offset="1" stop-color="#397fc2"/>
+    </linearGradient>
+    <linearGradient id="tl" gradientUnits="userSpaceOnUse" x1="370" y1="234" x2="270" y2="370">
+      <stop offset="0" stop-color="#a6e2fc"/><stop offset="1" stop-color="#86cdf7"/>
+    </linearGradient>
+    <linearGradient id="tr" gradientUnits="userSpaceOnUse" x1="611" y1="234" x2="797" y2="260">
+      <stop offset="0" stop-color="#b2e8fc"/><stop offset="1" stop-color="#9edbfb"/>
+    </linearGradient>
+    <linearGradient id="fr" gradientUnits="userSpaceOnUse" x1="640" y1="250" x2="751" y2="368">
+      <stop offset="0" stop-color="#5099d6"/><stop offset="1" stop-color="#3b7cba"/>
+    </linearGradient>
+    <linearGradient id="bl" gradientUnits="userSpaceOnUse" x1="154" y1="684" x2="340" y2="790">
+      <stop offset="0" stop-color="#4088c8"/><stop offset="1" stop-color="#5099d8"/>
+    </linearGradient>
+    <linearGradient id="d" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#90d4fc"/><stop offset="1" stop-color="#80cbf9"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="#00030b"/>
+  <path fill="url(#l)" d="M264 234H415L276 370V656L415 790H264L154 684V342Z"/>
+  <path fill="url(#tl)" d="M264 234H415L276 370Z"/>
+  <path fill="url(#bl)" d="M154 684L415 790H264Z"/>
+  <path fill="url(#r)" d="M611 234H797L872 338V684L766 790H611L751 654V368Z"/>
+  <path fill="url(#fr)" d="M611 234L751 298V368Z"/>
+  <path fill="url(#tr)" d="M611 234H797L751 298Z"/>
+  <circle cx="512" cy="512" r="63" fill="url(#d)"/>
+</svg>

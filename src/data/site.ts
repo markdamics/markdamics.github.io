@@ -33,4 +33,4 @@ export const contact = {
 export const cvPdfPath = `${import.meta.env.BASE_URL}cv/CV_Mark_Damics.pdf`;
 export const cvDownloadName = 'CV_Mark_Damics.pdf';
 export const portraitPath = `${import.meta.env.BASE_URL}photo.png`;
-export const logoIconPath = `${import.meta.env.BASE_URL}icons/icon-index.svg`;
+export const logoIconPath = `${import.meta.env.BASE_URL}icons/logo.svg`;

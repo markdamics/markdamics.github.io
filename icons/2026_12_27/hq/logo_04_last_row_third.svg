@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="e" gradientUnits="userSpaceOnUse" x1="300" y1="154" x2="620" y2="870">
+      <stop offset="0" stop-color="#8bdcfd"/><stop offset=".4" stop-color="#5db2f5"/><stop offset="1" stop-color="#499df0"/>
+    </linearGradient>
+    <linearGradient id="g" gradientUnits="userSpaceOnUse" x1="300" y1="380" x2="728" y2="650">
+      <stop offset="0" stop-color="#90d8fc"/><stop offset="1" stop-color="#509bdf"/>
+    </linearGradient>
+    <linearGradient id="f" gradientUnits="userSpaceOnUse" x1="0" y1="154" x2="0" y2="870">
+      <stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="#fff" stop-opacity=".7"/><stop offset=".6" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity=".08"/>
+    </linearGradient>
+    <mask id="k" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024"><rect x="143" y="160" width="738" height="704" rx="144" fill="url(#f)"/></mask>
+    <filter id="b1" filterUnits="userSpaceOnUse" x="-100" y="-100" width="1224" height="1224" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="14"/></filter>
+    <filter id="b2" filterUnits="userSpaceOnUse" x="-200" y="-200" width="1424" height="1424" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="55"/></filter>
+    <filter id="b3" filterUnits="userSpaceOnUse" x="-300" y="-300" width="1624" height="1624" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="62"/></filter>
+  </defs>
+  <rect width="1024" height="1024" fill="#00040b"/>
+  <rect x="137" y="154" width="750" height="716" rx="150" fill="#043a78" filter="url(#b2)" opacity=".85"/>
+  <rect x="137" y="154" width="750" height="716" rx="150" fill="#0a4a96" filter="url(#b1)" opacity=".4"/>
+  <rect x="143" y="160" width="738" height="704" rx="144" fill="#00050f"/>
+  <g mask="url(#k)" fill="none" stroke="#1070d8">
+    <rect x="83" y="100" width="858" height="824" rx="204" stroke-width="140" filter="url(#b3)"/>
+    <rect x="133" y="150" width="758" height="724" rx="154" stroke-width="30" filter="url(#b1)" opacity=".35"/>
+  </g>
+  <rect x="143.5" y="160.5" width="737" height="703" rx="143.5" fill="none" stroke="url(#e)" stroke-width="13"/>
+  <g fill="url(#g)">
+    <path d="M297 328H409V368H342V656H409V696H297Z"/>
+    <path d="M727 328H615V368H682V656H615V696H727Z"/>
+    <circle cx="512" cy="512" r="51"/>
+  </g>
+</svg>

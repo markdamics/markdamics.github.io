@@ -46,13 +46,9 @@ a:hover {
 }
 .site-logo__icon {
   flex-shrink: 0;
-  width: 24px;
-  height: 24px;
-  background-color: currentColor;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  -webkit-mask-size: contain;
-  mask-size: contain;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
 }
 .site-nav {
   display: flex;
