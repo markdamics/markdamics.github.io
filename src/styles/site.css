@@ -46,9 +46,16 @@ a:hover {
 }
 .site-logo__icon {
   flex-shrink: 0;
-  width: 32px;
-  height: 32px;
-  border-radius: 6px;
+  width: 28px;
+  height: 28px;
+  background: linear-gradient(200deg, #8bcffb, #72bef4);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+[data-theme="light"] .site-logo__icon {
+  background: linear-gradient(200deg, #4fa6e0, #3389c8);
 }
 .site-nav {
   display: flex;

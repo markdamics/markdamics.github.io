@@ -1,10 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="162 162 700 700" width="700" height="700">
+  <style>
+    .a { stop-color: #8bcffb } .b { stop-color: #72bef4 }
+    @media (prefers-color-scheme: light) { .a { stop-color: #4fa6e0 } .b { stop-color: #3389c8 } }
+  </style>
   <defs>
     <linearGradient id="g" gradientUnits="userSpaceOnUse" x1="620" y1="233" x2="400" y2="791">
-      <stop offset="0" stop-color="#8bcffb"/><stop offset="1" stop-color="#72bef4"/>
+      <stop offset="0" class="a"/><stop offset="1" class="b"/>
     </linearGradient>
   </defs>
-  <rect width="1024" height="1024" fill="#00030b"/>
   <g fill="url(#g)">
     <path d="M178 233H370V288H242V736H370V791H178Z"/>
     <path d="M846 233H654V288H782V736H654V791H846Z"/>
