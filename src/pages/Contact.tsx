@@ -1,36 +1,31 @@
-import { Card, Icon } from '../components/ds';
+import { RowItem, Section, Steps } from '../components/Blocks';
+import { ContactBlock } from '../components/ContactBlock';
+import { SectionHeading } from '../components/Heading';
+import { Window } from '../components/Window';
 import { contact } from '../data/site';
+import { useTexts } from '../i18n';
 
 export function Contact() {
+  const t = useTexts();
+  const { links } = t.contact;
   return (
-    <section className="section section--narrow section--first">
-      <div className="maho-label" style={{ marginBottom: 'var(--space-4)' }}>
-        CONTACT
-      </div>
-      <h2 className="section__title" style={{ marginBottom: 'var(--space-6)' }}>
-        Get in touch.
-      </h2>
-      <p className="about__lede about__lede--last">The fastest way to reach me is email.</p>
-      <div className="contact-list">
-        <Card interactive>
-          <a className="contact-list__link" href={`mailto:${contact.email}`}>
-            <Icon name="mail" size={18} />
-            {contact.email}
-          </a>
-        </Card>
-        <Card interactive>
-          <a className="contact-list__link" href={contact.github} target="_blank" rel="noopener">
-            <Icon name="github" size={18} />
-            {contact.githubLabel}
-          </a>
-        </Card>
-        <Card interactive>
-          <a className="contact-list__link" href={contact.linkedin} target="_blank" rel="noopener">
-            <Icon name="linkedin" size={18} />
-            {contact.linkedinLabel}
-          </a>
-        </Card>
-      </div>
-    </section>
+    <Window path={[{ label: t.pages.contact.name }]} action={{ label: t.ui.close, to: '/' }} spacious>
+      <ContactBlock as="h1" />
+      <Section>
+        <SectionHeading command={t.process.command} title={t.process.title} />
+        <Steps />
+      </Section>
+      <Section>
+        <SectionHeading command={links.command} title={links.title} />
+        <dl className="rows">
+          <RowItem label="GitHub">
+            <a href={contact.github}>{contact.githubLabel}</a>
+          </RowItem>
+          <RowItem label="LinkedIn">
+            <a href={contact.linkedin}>{contact.linkedinLabel}</a>
+          </RowItem>
+        </dl>
+      </Section>
+    </Window>
   );
 }

@@ -1,27 +1,39 @@
-import { Route, Routes } from 'react-router-dom';
-import { Header } from './components/Header';
-import { Footer } from './components/Footer';
-import { Home } from './pages/Home';
-import { Projects } from './pages/Projects';
+import { useState } from 'react';
+import { Navigate, Route, Routes } from 'react-router-dom';
+import { Intro, introWasSeen } from './components/Intro';
+import { Shell } from './components/Shell';
+import { projects } from './data/site';
+import { useTheme } from './hooks/useTheme';
 import { About } from './pages/About';
 import { Contact } from './pages/Contact';
-import { useTheme } from './hooks/useTheme';
+import { Experience } from './pages/Experience';
+import { Home } from './pages/Home';
+import { ProjectPage } from './pages/ProjectPage';
+import { Projects } from './pages/Projects';
 
 export function App() {
-  const { theme, toggleTheme } = useTheme();
+  const { theme, setTheme } = useTheme();
+  const [showIntro, setShowIntro] = useState(() => !introWasSeen());
+
+  if (showIntro) return <Intro onDone={() => setShowIntro(false)} />;
 
   return (
-    <div className="site-shell" data-theme={theme}>
-      <Header theme={theme} onToggleTheme={toggleTheme} />
-      <main className="site-main">
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/projects" element={<Projects />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/contact" element={<Contact />} />
-        </Routes>
-      </main>
-      <Footer />
-    </div>
+    <Shell theme={theme} onThemeChange={setTheme}>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/projects" element={<Projects />} />
+        {projects.map((project) => (
+          <Route
+            key={project.slug}
+            path={`/projects/${project.slug}`}
+            element={<ProjectPage key={project.slug} project={project} />}
+          />
+        ))}
+        <Route path="/experience" element={<Experience />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/contact" element={<Contact />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </Shell>
   );
 }

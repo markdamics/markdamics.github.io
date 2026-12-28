@@ -1,41 +1,54 @@
-import { Button, Card, Tag } from '../components/ds';
-import { cvDownloadName, cvPdfPath, skills } from '../data/site';
+import { Link } from 'react-router-dom';
+import { RowItem, Rows, Section } from '../components/Blocks';
+import { ButtonLink } from '../components/ButtonLink';
+import { CvButton } from '../components/CvButton';
+import { PageHeading, SectionHeading } from '../components/Heading';
+import { Window } from '../components/Window';
+import { portraitPath } from '../data/site';
+import { useTexts } from '../i18n';
 
 export function About() {
+  const t = useTexts();
+  const { command, title, text, experience, experienceLink, skills, education } = t.about;
   return (
-    <section className="section section--narrow section--first">
-      <div className="maho-label" style={{ marginBottom: 'var(--space-4)' }}>
-        ABOUT
-      </div>
-      <h2 className="section__title" style={{ marginBottom: 'var(--space-6)' }}>
-        Mark Damics
-      </h2>
-      <p className="about__lede">
-        Results driven Full Stack Developer with 5+ years of experience. Proven track record in designing, developing and deploying software solutions. Highly adaptable and eager to gain more experience. Passionate about continuously developing my programming skills and learning new technologies.
-      </p>
-      <p className="about__lede about__lede--last">
-        My projects, including Logic and DevScribe, are on GitHub. I keep building and shipping
-        small tools I use myself.
-      </p>
-
-      <div className="maho-label" style={{ marginBottom: 'var(--space-4)' }}>
-        SKILLS
-      </div>
-      <div className="tag-row tag-row--spaced">
-        {skills.map((skill) => (
-          <Tag key={skill}>{skill}</Tag>
-        ))}
-      </div>
-
-      <Card eyebrow="CV">
-        <div className="cv-card__head">
-          <p className="cv-card__note">Full CV, viewable below or as a download.</p>
-          <Button as="a" variant="secondary" size="sm" icon="download" href={cvPdfPath} download={cvDownloadName}>
-            Download CV
-          </Button>
+    <Window path={[{ label: t.pages.about.name }]} action={{ label: t.ui.close, to: '/' }} spacious>
+      <section className="about-intro">
+        <div className="about-intro__text">
+          <PageHeading command={command} title={title}>
+            {text}
+          </PageHeading>
+          <div className="actions">
+            <ButtonLink to="/contact">{t.ui.startProject}</ButtonLink>
+            <CvButton />
+          </div>
         </div>
-        <iframe className="cv-card__frame" src={cvPdfPath} title="CV" />
-      </Card>
-    </section>
+        <img className="portrait" src={portraitPath} alt={t.portraitAlt} width={675} height={900} />
+      </section>
+
+      <Section>
+        <SectionHeading command={experience.command} title={experience.title} />
+        <dl className="rows">
+          {t.experience.jobs.map((job) => (
+            <RowItem key={job.period} label={job.period}>
+              <strong>{job.title}</strong>
+              <div>{job.text}</div>
+            </RowItem>
+          ))}
+        </dl>
+        <p>
+          <Link to="/experience">{experienceLink}</Link>
+        </p>
+      </Section>
+
+      <Section>
+        <SectionHeading command={skills.command} title={skills.title} />
+        <Rows rows={skills.rows} />
+      </Section>
+
+      <Section>
+        <SectionHeading command={education.command} title={education.title} />
+        <Rows rows={education.rows} />
+      </Section>
+    </Window>
   );
 }

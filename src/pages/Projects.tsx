@@ -1,18 +1,20 @@
-import { ProjectCard } from '../components/ProjectCard';
-import { projects } from '../data/site';
+import { ProjectCards } from '../components/Blocks';
+import { PageHeading } from '../components/Heading';
+import { Window } from '../components/Window';
+import { contact } from '../data/site';
+import { useTexts } from '../i18n';
 
 export function Projects() {
+  const t = useTexts();
   return (
-    <section className="section section--first">
-      <div className="maho-label" style={{ marginBottom: 'var(--space-4)' }}>
-        PROJECTS
-      </div>
-      <h2 className="section__title">Things I have built.</h2>
-      <div className="project-grid">
-        {projects.map((project) => (
-          <ProjectCard key={project.name} project={project} />
-        ))}
-      </div>
-    </section>
+    <Window path={[{ label: t.pages.projects.name }]} action={{ label: t.ui.close, to: '/' }} spacious>
+      <PageHeading command={t.projectsPage.command} title={t.projectsPage.title}>
+        {t.projectsPage.text}
+      </PageHeading>
+      <ProjectCards />
+      <p>
+        {t.projectsPage.source} <a href={contact.github}>{contact.githubLabel}</a>.
+      </p>
+    </Window>
   );
 }
